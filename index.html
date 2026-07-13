@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Razafisambatra Marc Manase — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg:#D6E7FB;
+    --bg-soft:#BFDAF7;
+    --card:#FFFFFF;
+    --ink:#132038;
+    --muted:#5C6B80;
+    --line:#E4ECF5;
+    --blue:#2F6FED;
+    --blue-deep:#1D4FC4;
+    --coral:#FF6B5C;
+    --shadow:0 16px 40px -20px rgba(19,32,56,.18);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Inter', sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+  h1,h2,h3,h4{ font-family:'Poppins', sans-serif; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--blue); color:#fff; }
+
+  /* ===== NAVBAR ===== */
+  .navbar{
+    position:sticky; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between;
+    padding:16px 6vw; background:rgba(251,253,255,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; }
+  .brand .dot{ width:10px; height:10px; border-radius:50%; background:var(--blue); }
+  .nav-links{ display:flex; gap:26px; font-size:14.5px; font-weight:500; }
+  .nav-links a{ color:var(--muted); transition:color .2s; }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-actions{ display:flex; align-items:center; gap:12px; }
+  .btn-cv{
+    background:var(--blue); color:#fff; padding:10px 20px; border-radius:30px; font-weight:600; font-size:13.5px;
+    display:flex; align-items:center; gap:8px; box-shadow:0 10px 24px -10px rgba(47,111,237,.6);
+  }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--line); border-radius:8px; width:40px; height:36px; font-size:16px; cursor:pointer; }
+  .mobile-nav{ display:none; flex-direction:column; gap:4px; padding:14px 6vw 20px; background:var(--bg); border-bottom:1px solid var(--line); }
+  .mobile-nav.open{ display:flex; }
+  .mobile-nav a{ padding:10px 0; font-weight:500; border-bottom:1px solid var(--line); }
+
+  /* ===== HERO ===== */
+  .hero{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:54px; align-items:center;
+    max-width:1300px; margin:0 auto; padding:70px 6vw 80px;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line);
+    padding:8px 16px; border-radius:30px; font-size:13px; font-weight:600; color:var(--blue-deep); box-shadow:var(--shadow);
+    margin-bottom:22px;
+  }
+  .pill i{ color:var(--coral); }
+  .hero h1{ font-size:clamp(32px,4.6vw,50px); font-weight:800; line-height:1.16; margin-bottom:18px; }
+  .hero h1 .accent{ color:var(--blue); }
+  .hero p{ color:var(--muted); font-size:16.5px; margin-bottom:30px; max-width:480px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--blue); color:#fff; padding:14px 26px; border-radius:12px; font-weight:600; font-size:15px;
+    display:flex; align-items:center; gap:10px; box-shadow:0 14px 30px -12px rgba(47,111,237,.55);
+  }
+  .btn-ghost{
+    background:var(--card); border:1px solid var(--line); padding:14px 24px; border-radius:12px; font-weight:600; font-size:15px;
+    display:flex; align-items:center; gap:10px; color:var(--ink);
+  }
+
+  .hero-photo-frame{ position:relative; border-radius:26px; padding:10px; background:var(--card); box-shadow:var(--shadow); }
+  .hero-photo-frame img{
+    width:100%; height:500px; object-fit:cover; object-position:top center; border-radius:20px; display:block; cursor:zoom-in;
+  }
+  .hero-ribbon{
+    position:absolute; bottom:26px; left:26px; right:26px; background:rgba(255,255,255,.92); backdrop-filter:blur(6px);
+    border-radius:14px; padding:14px 18px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow);
+  }
+  .hero-ribbon i{ color:var(--blue); font-size:18px; }
+  .hero-ribbon span{ font-weight:600; font-size:14px; }
+
+  /* ===== SECTION SHELL ===== */
+  section{ max-width:1300px; margin:0 auto; padding:64px 6vw; }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 44px; }
+  .section-tag{
+    display:inline-flex; align-items:center; gap:8px; color:var(--blue-deep); font-weight:600; font-size:13px;
+    text-transform:uppercase; letter-spacing:.08em; margin-bottom:12px;
+  }
+  .section-tag i{ color:var(--coral); }
+  .section-head h2{ font-size:clamp(24px,4vw,34px); font-weight:700; }
+  .section-head p{ color:var(--muted); margin-top:10px; font-size:15px; }
+
+  /* ===== ABOUT ===== */
+  .about-grid{ display:grid; grid-template-columns:1fr 1.2fr; gap:44px; }
+  .info-card{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow); }
+  .info-line{ display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); font-size:14.5px; }
+  .info-line:last-child{ border-bottom:none; }
+  .info-line i{ width:34px; height:34px; border-radius:9px; background:var(--bg-soft); color:var(--blue); display:flex; align-items:center; justify-content:center; }
+  .info-line .k{ color:var(--muted); min-width:120px; }
+  .about-text p{ color:var(--muted); font-size:16px; margin-bottom:18px; }
+  .badge-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+  .badge{
+    background:var(--card); border:1px solid var(--line); padding:8px 16px; border-radius:20px; font-size:13px; font-weight:600;
+    display:flex; align-items:center; gap:8px; box-shadow:var(--shadow);
+  }
+  .badge i{ color:var(--blue); }
+  .cv-note{
+    margin-top:22px; display:flex; align-items:center; gap:14px; background:var(--bg-soft); border:1px dashed var(--blue);
+    border-radius:14px; padding:16px 18px;
+  }
+  .cv-note i{ color:var(--blue); font-size:20px; }
+  .cv-note a{ font-weight:700; color:var(--blue-deep); }
+
+  /* ===== TIMELINE ===== */
+  .timeline{ position:relative; padding-left:40px; }
+  .timeline::before{ content:""; position:absolute; left:15px; top:6px; bottom:6px; width:3px; border-radius:3px; background:var(--blue); }
+  .tl-item{ position:relative; margin-bottom:30px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-node{
+    position:absolute; left:-40px; top:2px; width:34px; height:34px; border-radius:50%; background:var(--card);
+    border:3px solid var(--blue); color:var(--blue); display:flex; align-items:center; justify-content:center; font-size:14px;
+    box-shadow:var(--shadow);
+  }
+  .tl-card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px 26px; box-shadow:var(--shadow); }
+  .tl-date{ display:inline-block; font-size:12px; font-weight:700; color:var(--blue-deep); background:var(--bg-soft); padding:4px 12px; border-radius:20px; margin-bottom:10px; }
+  .tl-card h4{ font-size:19px; margin-bottom:4px; }
+  .tl-card .org{ color:var(--muted); font-size:14px; }
+
+  /* ===== SKILLS ===== */
+  .skills-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .skill-card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 16px; text-align:center;
+    box-shadow:var(--shadow); transition:transform .25s ease;
+  }
+  .skill-card:hover{ transform:translateY(-6px); }
+  .skill-card i{
+    font-size:22px; width:50px; height:50px; margin:0 auto 12px; border-radius:14px;
+    background:var(--bg-soft); color:var(--blue); display:flex; align-items:center; justify-content:center;
+  }
+  .skill-card span{ font-weight:600; font-size:13.5px; }
+
+  .lang-wrap{ margin-top:40px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .lang-card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow); }
+  .lang-top{ display:flex; justify-content:space-between; font-weight:600; margin-bottom:10px; }
+  .lang-track{ height:10px; background:var(--bg-soft); border-radius:10px; overflow:hidden; }
+  .lang-fill{ height:100%; border-radius:10px; background:var(--blue); width:0; transition:width 1.2s ease; }
+
+  /* ===== GALLERY ===== */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .gal-card{ background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); }
+  .gal-card .gal-img-wrap{ width:100%; height:380px; overflow:hidden; }
+  .gal-card img{ width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .5s ease; display:block; cursor:zoom-in; }
+  .gal-card:hover img{ transform:scale(1.06); }
+  .gal-caption{ padding:14px 18px; display:flex; align-items:center; gap:10px; }
+  .gal-caption i{ color:var(--blue); }
+  .gal-caption span{ font-weight:600; font-size:14px; }
+
+  /* ===== ACTIVITIES ===== */
+  .activity-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .activity-card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:30px 18px; text-align:center;
+    box-shadow:var(--shadow); transition:transform .25s ease;
+  }
+  .activity-card:hover{ transform:translateY(-6px); }
+  .activity-card i{
+    font-size:28px; width:58px; height:58px; margin:0 auto 14px; border-radius:50%; background:var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .activity-card h4{ font-size:16.5px; }
+
+  /* ===== CONTACT ===== */
+  .contact-panel{
+    background:linear-gradient(120deg, var(--blue), var(--blue-deep)); border-radius:28px; padding:54px 6vw; color:#fff; text-align:center;
+  }
+  .contact-panel h2{ font-size:clamp(24px,4vw,36px); margin-bottom:14px; }
+  .contact-panel p{ opacity:.92; max-width:500px; margin:0 auto 26px; }
+  .contact-buttons{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .contact-buttons a{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); padding:13px 22px; border-radius:14px;
+    font-weight:600; display:flex; align-items:center; gap:10px; transition:transform .2s ease, background .2s ease;
+  }
+  .contact-buttons a:hover{ transform:translateY(-3px); background:rgba(255,255,255,.28); }
+  .contact-buttons a.cv{ background:#fff; color:var(--blue-deep); }
+
+  footer.site-foot{ text-align:center; padding:30px 6vw; color:var(--muted); font-size:13.5px; }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ===== Lightbox ===== */
+  .lightbox{
+    position:fixed; inset:0; z-index:100; background:rgba(10,16,28,.92);
+    display:flex; align-items:center; justify-content:center; padding:40px;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .lightbox.open{ opacity:1; pointer-events:auto; }
+  .lightbox img{ max-width:min(90vw,900px); max-height:85vh; object-fit:contain; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+  .lightbox-close{
+    position:absolute; top:24px; right:32px; width:44px; height:44px; border-radius:50%;
+    background:#fff; color:var(--ink); border:none; font-size:18px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  @media (max-width: 980px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .hero{ grid-template-columns:1fr; padding-top:40px; }
+    .hero-photo-frame{ order:-1; max-width:420px; margin:0 auto; }
+    .hero-photo-frame img{ height:420px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:repeat(2,1fr); }
+    .lang-wrap{ grid-template-columns:1fr; }
+    .gallery-grid, .activity-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:560px){
+    .gallery-grid, .activity-grid, .skills-grid{ grid-template-columns:1fr; }
+    .gal-card .gal-img-wrap{ height:320px; }
+    section{ padding:50px 5vw; }
+    .btn-cv span{ display:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand"><span class="dot"></span>Marc Manase</div>
+  <div class="nav-links">
+    <a href="#about">Profil</a>
+    <a href="#experience">Expérience</a>
+    <a href="#education">Formation</a>
+    <a href="#skills">Compétences</a>
+    <a href="#gallery">Galerie</a>
+  </div>
+  <div class="nav-actions">
+    <a class="btn-cv" href="CV_Razafisambatra_Marc_Manase.pdf" download><i class="fa-solid fa-download"></i><span>CV</span></a>
+    <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about">Profil</a>
+  <a href="#experience">Expérience</a>
+  <a href="#education">Formation</a>
+  <a href="#skills">Compétences</a>
+  <a href="#gallery">Galerie</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="reveal in">
+    <div class="pill"><i class="fa-solid fa-graduation-cap"></i> Master 1 — Information Communication Multimédias</div>
+    <h1>Bonjour, je suis <span class="accent">Marc Manase Razafisambatra</span></h1>
+    <p>Étudiant en communication, relations publiques et multimédia à l'EMIT (Antananarivo). Je cherche à monter en
+    compétences techniques à travers des formations et des projets pratiques, dans le but de me perfectionner et
+    d'être opérationnel au profit du développement des entreprises.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="CV_Razafisambatra_Marc_Manase.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Télécharger mon CV</a>
+      <a class="btn-ghost" href="#contact"><i class="fa-solid fa-paper-plane"></i> Me contacter</a>
+    </div>
+  </div>
+  <div class="hero-photo-frame reveal in">
+    <img src="huit.jpg" alt="Marc Manase Razafisambatra devant l'EMIT">
+    <div class="hero-ribbon"><i class="fa-solid fa-location-dot"></i><span>Campus EMIT — FIANARANTSOA</span></div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="section-head reveal">
+    <div class="section-tag"><i class="fa-solid fa-user"></i> À propos</div>
+    <h2>Qui suis-je ?</h2>
+  </div>
+  <div class="about-grid">
+    <div class="info-card reveal">
+      <div class="info-line"><i class="fa-solid fa-flag"></i><span class="k">Nationalité</span><span>Malgache</span></div>
+      <div class="info-line"><i class="fa-solid fa-venus-mars"></i><span class="k">Genre</span><span>Masculin</span></div>
+      <div class="info-line"><i class="fa-solid fa-location-dot"></i><span class="k">Localisation</span><span>Soanerana, Antananarivo</span></div>
+      <div class="info-line"><i class="fa-solid fa-envelope"></i><span class="k">Email</span><span>netjoun46@gmail.com</span></div>
+      <div class="info-line"><i class="fa-solid fa-phone"></i><span class="k">Téléphone</span><span>032 47 714 58</span></div>
+    </div>
+    <div class="about-text reveal">
+      <p>Formé en Relations Publiques et Multimédias puis en Information Communication Multimédias à l'EMIT,
+      je combine une double compétence : rédaction &amp; communication d'un côté, création visuelle &amp; outils
+      numériques de l'autre.</p>
+      <p>Mes deux stages — journalisme radio à Fianarantsoa et communication d'entreprise à Toliara — m'ont donné
+      une expérience concrète du terrain, de la rédaction à la gestion d'image de marque.</p>
+      <div class="badge-row">
+        <span class="badge"><i class="fa-solid fa-bolt"></i>Dynamique</span>
+        <span class="badge"><i class="fa-solid fa-list-check"></i>Organisé</span>
+        <span class="badge"><i class="fa-solid fa-people-group"></i>Travail en équipe</span>
+        <span class="badge"><i class="fa-solid fa-calendar-days"></i>Événementiel</span>
+        <span class="badge"><i class="fa-solid fa-chart-line"></i>Marketing digital</span>
+      </div>
+      <div class="cv-note">
+        <i class="fa-solid fa-file-pdf"></i>
+        <span>Vous voulez le détail complet ? <a href="CV_Razafisambatra_Marc_Manase.pdf" download>Téléchargez mon CV en PDF</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="section-tag"><i class="fa-solid fa-briefcase"></i> Parcours</div>
+    <h2>Expérience professionnelle</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-node"><i class="fa-solid fa-microphone"></i></div>
+      <div class="tl-card">
+        <span class="tl-date">19 juin 2023 – 19 août 2023</span>
+        <h4>Stagiaire journaliste</h4>
+        <div class="org">Station Viva Fianarantsoa</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-node"><i class="fa-solid fa-bullhorn"></i></div>
+      <div class="tl-card">
+        <span class="tl-date">24 juin 2024 – 20 septembre 2024</span>
+        <h4>Stagiaire responsable de la communication</h4>
+        <div class="org">Auximad Toliara</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education">
+  <div class="section-head reveal">
+    <div class="section-tag"><i class="fa-solid fa-graduation-cap"></i> Formation</div>
+    <h2>Éducation</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-node"><i class="fa-solid fa-book-open"></i></div>
+      <div class="tl-card">
+        <span class="tl-date">2024 – 2025</span>
+        <h4>Information Communication Multimédias — Master 1</h4>
+        <div class="org">École de Management d'Innovation Technologique (EMIT)</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-node"><i class="fa-solid fa-book-open"></i></div>
+      <div class="tl-card">
+        <span class="tl-date">2023 – 2024</span>
+        <h4>Relations Publiques et Multimédias — Licence 3</h4>
+        <div class="org">EMIT</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-node"><i class="fa-solid fa-book-open"></i></div>
+      <div class="tl-card">
+        <span class="tl-date">2022 – 2023</span>
+        <h4>Relations Publiques et Multimédias — Licence 2</h4>
+        <div class="org">EMIT</div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-node"><i class="fa-solid fa-book-open"></i></div>
+      <div class="tl-card">
+        <span class="tl-date">2021 – 2022</span>
+        <h4>Relations Publiques et Multimédias — Licence 1</h4>
+        <div class="org">EMIT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="section-tag"><i class="fa-solid fa-toolbox"></i> Savoir-faire</div>
+    <h2>Compétences</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><i class="fa-solid fa-file-word"></i><span>Word</span></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-file-excel"></i><span>Excel</span></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-file-powerpoint"></i><span>PowerPoint</span></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-database"></i><span>Access</span></div>
+    <div class="skill-card reveal"><i class="fa-brands fa-adobe"></i><span>Photoshop</span></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-pen-nib"></i><span>Illustrator</span></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-layer-group"></i><span>Adobe XD</span></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-code"></i><span>HTML / CSS</span></div>
+  </div>
+  <div class="lang-wrap">
+    <div class="lang-card reveal">
+      <div class="lang-top"><span>Français</span><span>Intermédiaire</span></div>
+      <div class="lang-track"><div class="lang-fill" data-fill="65"></div></div>
+    </div>
+    <div class="lang-card reveal">
+      <div class="lang-top"><span>Anglais</span><span>Amateur</span></div>
+      <div class="lang-track"><div class="lang-fill" data-fill="35"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="section-head reveal">
+    <div class="section-tag"><i class="fa-solid fa-images"></i> En images</div>
+    <h2>Galerie</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-card reveal">
+      <div class="gal-img-wrap"><img src="huit.jpg" alt="Devant le campus EMIT"></div>
+      <div class="gal-caption"><i class="fa-solid fa-school"></i><span>Campus EMIT — FIANARANTSOA</span></div>
+    </div>
+    <div class="gal-card reveal">
+      <div class="gal-img-wrap"><img src="casual.jpg" alt="Portrait souriant, sac à dos"></div>
+      <div class="gal-caption"><i class="fa-solid fa-face-smile"></i><span>Vie étudiante</span></div>
+    </div>
+    <div class="gal-card reveal">
+      <div class="gal-img-wrap"><img src="sitting.jpg" alt="Portrait assis, veste"></div>
+      <div class="gal-caption"><i class="fa-solid fa-camera"></i><span>Hors caméra</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACTIVITIES ===== -->
+<section id="activities">
+  <div class="section-head reveal">
+    <div class="section-tag"><i class="fa-solid fa-person-running"></i> Loisirs</div>
+    <h2>Activités</h2>
+  </div>
+  <div class="activity-grid">
+    <div class="activity-card reveal"><i class="fa-solid fa-basketball"></i><h4>Basketball</h4></div>
+    <div class="activity-card reveal"><i class="fa-solid fa-futbol"></i><h4>Football</h4></div>
+    <div class="activity-card reveal"><i class="fa-solid fa-volleyball"></i><h4>Volleyball</h4></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="contact-panel reveal">
+    <h2>Travaillons ensemble</h2>
+    <p>Disponible pour des stages, missions de communication et projets multimédias.</p>
+    <div class="contact-buttons">
+      <a href="mailto:netjoun46@gmail.com"><i class="fa-solid fa-envelope"></i> netjoun46@gmail.com</a>
+      <a href="tel:+261324771458"><i class="fa-solid fa-phone"></i> 032 47 714 58</a>
+      <a class="cv" href="CV_Razafisambatra_Marc_Manase.pdf" download><i class="fa-solid fa-file-arrow-down"></i> Télécharger le CV</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">© 2026 Razafisambatra Marc Manase — Soanerana, Antananarivo</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el=>io.observe(el));
+
+  const fills = document.querySelectorAll('.lang-fill');
+  const fillIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.style.width = e.target.getAttribute('data-fill') + '%'; fillIo.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  fills.forEach(f=>fillIo.observe(f));
+
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  navToggle.addEventListener('click', ()=> mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> mobileNav.classList.remove('open')));
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  document.querySelectorAll('.hero-photo-frame img, .gal-card img').forEach(img=>{
+    img.addEventListener('click', ()=>{
+      lightboxImg.src = img.src; lightboxImg.alt = img.alt; lightbox.classList.add('open');
+    });
+  });
+  lightboxClose.addEventListener('click', ()=> lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
+
+</body>
+</html>
